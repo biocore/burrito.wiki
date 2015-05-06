@@ -2,41 +2,40 @@ About this document
 ===================
 The purpose of this document is to serve as a guideline for new users who want to implement application controllers. It should also be helpful as a reference document for more experienced coders. To meet the different needs of these people, this document is split up into multiple sections that discuss the framework in different levels of detail. We first provide a summary, then documentation for application controller users, then documentation for application controller developers, and finally a developer's reference detailing the underlying objects.
 
-An addition example of building and applying a new application controller is provided `here <./building_and_using_an_application_controller.html>`_.
-
 This document was originally written by [Greg Caporaso](www.caporasolab.us) (@gregcaporaso) and Sandra Smit for the [PyCogent](www.pycogent.org) project. Feedback on this document is welcome, and is most useful if posted as issues on the [burrito issue tracker](https://github.com/biocore/burrito/issues).
 
 The application controller framework: brief overview
 ====================================================
-
 
 Summary
 -------
 
 An application performs a certain task. It uses parameters to give the user
 control over the possible settings. In general an application requires some
-input data and produces some output. To run RNAfold on (i.e. predict an RNA
-secondary structure for) the sequence in seqs.txt, using some settings for
-temperature and GU pairs), and to save the output in the file result.txt, the
-following command would have to be executed::
+input data and produces some output. To run ``RNAfold`` on (i.e. predict an RNA
+secondary structure for) the sequence in ``seqs.fasta``, using some settings for
+temperature and GU pairs), and to save the output in the file ``result.txt``, the
+following command would have to be executed:
 
-   RNAfold -T 25 -noGU <seqs.txt >result.txt
+```
+   RNAfold -T 25 -noGU < seqs.fasta >result.txt
+```
 
 Suppose you want to fold the sequences at two different temperatures (25 and 37
 degrees Celcius) and investigate the difference between the structures. This
 would require a lot of manual work (run RNA fold twice, store all the files, use
 python to read in the files, parse the output, and calculate the difference).
-This task becomes a lot easier if we can control the application RNAfold from
-within the python environment. The following example folds two sequences at two
+This task becomes a lot easier if we can control the application ``RNAfold`` from
+within Python. The following example folds two sequences at two
 different temperatures and reports the symmetric difference between the
 resulting structures. It works by creating a single application controller, and
-running  it with different settings on the same input. The output is parsed and
+running it with different settings on the same input. The output is parsed and
 compared. The code snippet doesn't leave any files on the system.
 
 .. % This command would run RNAfold on (i.e. predict an RNA secondary structure for) the sequences in seqs.txt. It would write the output to the file result.txt. And it would use the specified settings (for temperature and GU pairs).
 
-::
 
+```
    seqs = ['GCCCGGAUAGCUCAGUUAAAAUCCCCGUGUCGGUGGUUCAAUUCCGCCUCCGGGCCCA',\
    'CCCCUGGUGGCCAUAGCGGGGAUUAACCCGGCCUGUGCCGGCAGCGGCACGGGAGGUCGCUGCCAGGGG']
    r = RNAfold(WorkingDir="/tmp")
@@ -61,9 +60,11 @@ compared. The code snippet doesn't leave any files on the system.
                print '37C:', struct_37
                print 'BASE PAIR SIMILARITY: %.3f'%\
                    (compare_pairs(struct_25.toPairs(), struct_37.toPairs()))
+```
 
-Running the script results in the following output::
+Running the script results in the following output:
 
+```
    COMMAND AT 25C: cd "/tmp/"; RNAfold -d1 -T 25 -S 1.07
    COMMAND AT 37C: cd "/tmp/"; RNAfold -d1 -T 37 -S 1.07
    SEQ: GCCCGGAUAGCUCAGUUAAAAUCCCCGUGUCGGUGGUUCAAUUCCGCCUCCGGGCCCA
@@ -74,6 +75,7 @@ Running the script results in the following output::
    25C: (((((((((((.((..((((......)))).(((((((((....)))))))))..)).))))))))))) (-55.52)
    37C: (((((((..((.....((((......)))).(((((((((....))))))))).....))..))))))) (-46.3)
    BASE PAIR SIMILARITY: 0.846
+```
 
 It has tremendous benefits to have the capability to run an application in an
 integrative fashion from the Python environment, using Python object as input,
@@ -90,28 +92,25 @@ applications have in common. Each application requires a specific APPC that
 defines all the variables and methods for that unique application.
 
 At the moment the framework supports only one type of application: the command
-line application. In the (near) future we want to support web applications as
-well.
+line application.
 
 This section addresses the different components of an application and how these
-components are represented in the framework. The framework is set up in two
-files: cogent/app/util.py and cogent/app/parameters.py
-
+components are represented in the framework.
 
 Command line applications
 -------------------------
 
-Every application requires a base command (such as RNAfold, muscle, or clustalw)
+Every application requires a base command (such as ``RNAfold``, ``muscle``, or ``clustalw``)
 and some parameters. These two properties are stored in the high level class
 Application.
 
-The class CommandlineApplication inherits from Application and has additional
+The class ``CommandLineApplication`` inherits from ``Application`` and has additional
 features. It deals with the working directory, input, and output. The central
-method is the __call__ method in which the full command-to-execute is built up
+method is the ``__call__`` method in which the full command-to-execute is built up
 and executed. The result of running the application controller is returned to
 the user.
 
-The util.py file contains one other class: ApplicationError. This class is used
+The ``util.py`` file contains one other class: ``ApplicationError``. This class is used
 to raise exceptions for application controllers.
 
 
