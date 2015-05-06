@@ -1,4 +1,4 @@
-**Development of this document is in progress. If you're looking for a more nicely rendered version, head to the [PyCogent documentation](pycogent.org/examples/application_controller_framework.html).**
+**Development of this document is in progress. If you're looking for a more nicely rendered version, head to the [PyCogent documentation](pycogent.org/examples/application_controller_framework.html).** You can track progress on this [here](https://github.com/biocore/burrito/issues/5).
 
 
 About this document
