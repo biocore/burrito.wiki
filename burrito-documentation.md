@@ -1,3 +1,6 @@
+**Development of this document is in progress. If you're looking for a more nicely rendered version, head to the [PyCogent documentation](pycogent.org/examples/application_controller_framework.html).**
+
+
 About this document
 ===================
 The purpose of this document is to serve as a guideline for new users who want to implement application controllers. It should also be helpful as a reference document for more experienced coders. To meet the different needs of these people, this document is split up into multiple sections that discuss the framework in different levels of detail. We first provide a summary, then documentation for application controller users, then documentation for application controller developers, and finally a developer's reference detailing the underlying objects.
